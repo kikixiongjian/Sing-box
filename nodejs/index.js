@@ -211,7 +211,8 @@ async function main() {
     if (fs.existsSync(binaryPath)) {
       fs.unlinkSync(binaryPath);
     }
-    process.exit(1);
+    // Keep the HTTP server running when the auxiliary binary cannot be
+    // downloaded (for example when outbound network is unavailable).
   }
 }
 
